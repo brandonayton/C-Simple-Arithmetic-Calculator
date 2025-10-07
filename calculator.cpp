@@ -195,14 +195,9 @@ int main() {
         case 4: // Division
             number1 = getValidNumber("Enter first number: ");
             number2 = getValidNumber("Enter second number: ");
-            try {
-                result = divideNumbers(number1, number2);
-                cout << "Result: " << number1 << " / " << number2 << " = " << result << endl;
-                saveToFile("/", number1, number2, result);
-            }
-            catch (runtime_error& e) {
-                cout << e.what() << endl;
-            }
+            result = divideNumbers(number1, number2);
+            cout << "Result: " << number1 << " / " << number2 << " = " << result << endl;
+            saveToFile("/", number1, number2, result);
             break;
 
         case 5: // Show history
@@ -214,13 +209,7 @@ int main() {
             break;
         }
 
-        // Ask if user wants to continue (unless they chose exit)
-        if (choice != 6 && !askToContinue()) {
-            choice = 6; // Set choice to exit if user doesn't want to continue
-            cout << "Thank you for using the calculator! Goodbye!" << endl;
-        }
-
     } while (choice != 6); // Continue until user chooses to exit
 
-    return 0; // Program ended successfully
+    return 0;
 }
